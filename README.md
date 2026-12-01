@@ -107,6 +107,10 @@
 <li > <a href="2025/day07.csx">day07.csx</a>    <picture><img height="16" src="https://skillicons.dev/icons?i=cs" alt="cs" /></picture> C#  </li>
 <li > <a href="2025/day08.csx">day08.csx</a>    <picture><img height="16" src="https://skillicons.dev/icons?i=cs" alt="cs" /></picture> C#  </li>
 <li > <a href="2025/day09.csx">day09.csx</a>    <picture><img height="16" src="https://skillicons.dev/icons?i=cs" alt="cs" /></picture> C#  </li>
-<li > <a href="2025/day10.csx">day10.csx</a>    <picture><img height="16" src="https://skillicons.dev/icons?i=cs" alt="cs" /></picture> C#  </li>
+</ul>
+</details>
+<details><summary><a href="2026">2026</a>    <picture><img height="16" src="https://skillicons.dev/icons?i=lua" alt="lua" /></picture> lua </summary>
+<ul>
+<li > <a href="2026/day01.lua">day01.lua</a>    <picture><img height="16" src="https://skillicons.dev/icons?i=lua" alt="lua" /></picture> lua  </li>
 </ul>
 </details>
