@@ -112,5 +112,6 @@
 <details><summary><a href="2026">2026</a>    <picture><img height="16" src="https://skillicons.dev/icons?i=lua" alt="lua" /></picture> lua </summary>
 <ul>
 <li > <a href="2026/day01.lua">day01.lua</a>    <picture><img height="16" src="https://skillicons.dev/icons?i=lua" alt="lua" /></picture> lua  </li>
+<li > <a href="2026/day02.lua">day02.lua</a>    <picture><img height="16" src="https://skillicons.dev/icons?i=lua" alt="lua" /></picture> lua  </li>
 </ul>
 </details>
