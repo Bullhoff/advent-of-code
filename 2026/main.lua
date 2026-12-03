@@ -1,12 +1,23 @@
 #!/usr/bin/env lua
 
+local script_path = (debug.getinfo(1,"S").source:sub(2):match("(.*/)") or "."):sub(0,-2);
+package.path = string.format("%s;%s/?.lua;%s/?.lua", package.path, script_path, ".");
+
 function main()
-	local script_path = (debug.getinfo(2,"S").source:sub(2):match("(.*/)") or "."):sub(0,-2);
-	local day = arg[1] or "1";
+	local day = arg[1] or "all";
+	if day:sub(1,1) == "a" then
+		for i=1,12 do
+			run_day(tostring(i));
+		end;
+	else
+		run_day(day);
+	end;
+end;
+
+function run_day(day)
 	if #day <= 2 then day = string.format("day%02d",day); end;
 	if #day == 4 then day = string.format("day%02d",day:sub(-1)); end;
 	if file_exists(string.format("%s/%s.lua", script_path, day)) then
-		package.path = string.format("%s;%s/?.lua;%s/?.lua", package.path, script_path, ".");
 		if #arg > 1 and file_exists(arg[2]) then
 			data_file = arg[2];
 		else
