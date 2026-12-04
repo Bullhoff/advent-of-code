@@ -9,8 +9,6 @@ local function get_repeated_instructions(arr)
 		local len = to-from+1;
 		local qm_chars={};
 		for j=2,math.ceil(#arr/len) do
-			local from2 = from*j;
-			local to2 = to*j;
 			for k=1,to do
 				local chr1 = arr[k];
 				local chr2 = arr[to*(j-1)+k];
