@@ -33,7 +33,7 @@ function run_day(day)
 		local C0="\x1b[0m";
 		local CANS="\x1b[1m\x1b[38;2;55;195;215m";
 		local CDUR="\x1b[38;2;0;215;0m";
-		print(string.format("%s\t%s\tpart1="..CANS.."%s"..C0.."\tpart2="..CANS.."%s"..C0.."\t"..CDUR.."%f"..C0.."\t%s\t", os.date("%Y-%m-%d %H:%M:%S"), day, part1, part2, elapsed ,data_file));
+		print(string.format("%s\t%s\tpart1="..CANS.."%s"..C0.."\tpart2="..CANS.."%s"..C0.."\t"..CDUR.."%f"..C0.."\t%s\t%s\t", os.date("%Y-%m-%d %H:%M:%S"), day, part1, part2, elapsed ,data_file:replace(script_path,"."), _VERSION));
 	end;
 end;
 
@@ -41,6 +41,12 @@ function file_exists(name)
 	local f = io.open(name,"r");
 	if f ~= nil then io.close(f); end;
 	return f ~= nil;
+end;
+
+function string:replace(sub, repl)
+	local escaped_sub = sub:gsub("[%^%$%(%)%%%.%[%]%*%+%-%?]", "%%%0");
+	local escaped_repl = repl:gsub("%%", "%%%%");
+	return self:gsub(escaped_sub, escaped_repl);
 end;
 
 main();
