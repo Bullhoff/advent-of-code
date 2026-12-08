@@ -44,21 +44,18 @@ function main:solve()
 	N = steps_needed-1;
 	local i_ = math.floor(N*(N-1)/2 + #self.seed);
 
+	local res_str="";
 	while N<=steps_needed do
 		for i=2*N-1, N, -1 do
 			i_ = i_+1;
 			if i_ >= from and i_<= to then
-				seed_extended[i_] = seed_extended[i];
+				res_str = res_str .. seed_extended[i];
+			elseif i_>to then
+				return res_str;
 			end;
 		end;
 		N = N+1;
 	end;
-
-	local res_str="";
-	for i=from,to do
-		res_str = res_str .. seed_extended[i];
-	end;
-	return res_str;
 end;
 
 main:init();
