@@ -1,6 +1,6 @@
 #!/usr/bin/env lua
 
-data_file = data_file or arg[1] or "./data/day"..os.date("%d")..".txt";
+data_file = data_file or arg[1] or "./data/day08.txt";
 
 local main={};
 function main:init()
@@ -11,15 +11,14 @@ function main:init()
 end;
 
 function main:read_data()
-	for line in io.lines(data_file) do
-		local key,value = line:match("^(.+):%s*(.+)$");
-		if key=="Seed" then
-			self.seed=value;
-		elseif key=="Password start" then
-			self.pw_start=tonumber(value);
-		elseif key=="Password length" then
-			self.pw_length=tonumber(value);
-		end;
+	local file = io.open(data_file,"r");
+	if file then
+		local str = file:read("*all");
+		file:close();
+		local seed,pw_start,pw_length = str:match(".+:%s*(.+)\n.+:%s*(.+)\n.+:%s*(.+)");
+		self.seed=seed;
+		self.pw_start=tonumber(pw_start);
+		self.pw_length=tonumber(pw_length);
 	end;
 end;
 
@@ -34,25 +33,23 @@ function main:solve()
 		seed_extended[#seed_extended+1] = self.seed:sub(i,i);
 	end;
 
-	local i_=#seed_extended;
 	local N = 1;
 	while #seed_extended < required_length do
 		for i=2*N-1, N, -1 do
 			seed_extended[#seed_extended+1] = seed_extended[i];
-			i_ = i_+1;
 		end;
 		N = N+1;
 	end;
 
-	while N<steps_needed-1 do
-		i_ = i_ + N;
-		N = N+1;
-	end;
+	N = steps_needed-1;
+	local i_ = math.floor(N*(N-1)/2 + #self.seed);
 
 	while N<=steps_needed do
 		for i=2*N-1, N, -1 do
-			seed_extended[i_+1] = seed_extended[i];
 			i_ = i_+1;
+			if i_ >= from and i_<= to then
+				seed_extended[i_] = seed_extended[i];
+			end;
 		end;
 		N = N+1;
 	end;
@@ -62,7 +59,6 @@ function main:solve()
 		res_str = res_str .. seed_extended[i];
 	end;
 	return res_str;
-
 end;
 
 main:init();
