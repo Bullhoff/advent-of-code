@@ -1,6 +1,7 @@
 #!/usr/bin/env lua
 
 local script_path = (debug.getinfo(1,"S").source:sub(2):match("(.*/)") or "."):sub(0,-2);
+if script_path=="" then script_path="."; end;
 package.path = string.format("%s;%s/?.lua;%s/?.lua", package.path, script_path, ".");
 
 function main()
