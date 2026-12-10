@@ -2,6 +2,8 @@
 
 data_file = data_file or arg[1] or "./data/day10.txt";
 
+table.unpack = table.unpack or unpack;
+
 local main={};
 function main:init()
 	self:read_data();
