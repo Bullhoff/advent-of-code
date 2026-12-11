@@ -121,5 +121,6 @@
 <li > <a href="2026/day08.lua">day08.lua</a>    <picture><img height="16" src="https://skillicons.dev/icons?i=lua" alt="lua" /></picture> lua  </li>
 <li > <a href="2026/day09.lua">day09.lua</a>    <picture><img height="16" src="https://skillicons.dev/icons?i=lua" alt="lua" /></picture> lua  </li>
 <li > <a href="2026/day10.lua">day10.lua</a>    <picture><img height="16" src="https://skillicons.dev/icons?i=lua" alt="lua" /></picture> lua  </li>
+<li > <a href="2026/day11.lua">day11.lua</a>    <picture><img height="16" src="https://skillicons.dev/icons?i=lua" alt="lua" /></picture> lua  </li>
 </ul>
 </details>
