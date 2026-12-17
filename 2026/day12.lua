@@ -46,6 +46,20 @@ function main:part1()
 		{ k="s", x=self.mid,  y=self.size },
 	};
 
+	self.direction_keys={};
+	for j=1, #self.door_placements do
+		local start = self.door_placements[j];
+		for k=1, #self.door_placements do
+			local goal = self.door_placements[k];
+			if j~=k then
+				self.direction_keys[start.k]         = self.direction_keys[start.k] or {};
+				self.direction_keys[start.k][goal.k] = self.direction_keys[start.k][goal.k] or start.k .. "-->" .. goal.k;
+				self.direction_keys[goal.k]          = self.direction_keys[goal.k] or {};
+				self.direction_keys[goal.k][start.k] = self.direction_keys[goal.k][start.k] or goal.k .. "-->" .. start.k;
+			end;
+		end;
+	end;
+
 	for i=1,#self.rooms do
 		local room = self.rooms[i];
 		self:solve_grid(room, room.mundane_grid, 0, self.find_shortest_path_mundane);
@@ -64,14 +78,14 @@ function main:part1()
 end;
 
 function main:solve_grid(room,grid, recursive_level, func)
-	local rkey = "r"..recursive_level;
+	local rkey = recursive_level;
 	room[rkey] = room[rkey] or {};
 	for j=1,#self.door_placements do
 		local start = self.door_placements[j];
 		for k=1,#self.door_placements do
 			local goal = self.door_placements[k];
-			local k1 = start.k .. "-->" .. goal.k;
-			local k2 = goal.k  .. "-->" .. start.k;
+			local k1 = self.direction_keys[start.k][goal.k];
+			local k2 = self.direction_keys[goal.k][start.k];
 			if j~=k and room[rkey][k1]==nil then
 				local cost = func(self, grid, start,goal, recursive_level-1);
 				if cost~=nil then
@@ -84,14 +98,13 @@ function main:solve_grid(room,grid, recursive_level, func)
 end;
 
 function main:get_cost(grid, px,py, x,y, nx,ny, recursive_level)
-	local direction={};
-	if px < x then direction[#direction+1]="w"; elseif px > x then direction[#direction+1]="e"; end;
-	if py < y then direction[#direction+1]="n"; elseif py > y then direction[#direction+1]="s"; end;
-	if x < nx then direction[#direction+1]="e"; elseif x > nx then direction[#direction+1]="w"; end;
-	if y < ny then direction[#direction+1]="s"; elseif y > ny then direction[#direction+1]="n"; end;
 	local room_name = grid[y][x];
-	local f = self.rooms[room_name]["r"..recursive_level][table.concat(direction,"-->")];
-	if (direction[1]==direction[2]) then f=nil; end;
+	local k = self.direction_keys;
+	if px < x then k=k["w"]; elseif px > x then k=k["e"]; end;
+	if py < y then k=k["n"]; elseif py > y then k=k["s"]; end;
+	if x < nx then k=k["e"]; elseif x > nx then k=k["w"]; end;
+	if y < ny then k=k["s"]; elseif y > ny then k=k["n"]; end;
+	local f = self.rooms[room_name][recursive_level][k];
 	return f;
 end;
 
@@ -268,7 +281,7 @@ function main:get_room_paths_symbol(room, recursive_level, is_test_data)
 	local keys_res={};
 	for i=1, #keys do
 		local k = keys[i];
-		if room["r"..recursive_level] and room["r"..recursive_level][k] then
+		if room[recursive_level] and room[recursive_level][k] then
 			keys_res[#keys_res+1] = k;
 		end;
 	end;
