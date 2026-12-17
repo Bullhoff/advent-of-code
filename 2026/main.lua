@@ -34,6 +34,8 @@ function run_day(day)
 		local C0="\x1b[0m";
 		local CANS="\x1b[1m\x1b[38;2;55;195;215m";
 		local CDUR="\x1b[38;2;0;215;0m";
+		if type(part1)=="number" then part1=string.format("%i",part1); end;
+		if type(part2)=="number" then part2=string.format("%i",part2); end;
 		print(string.format("%s\t%s\tpart1="..CANS.."%s"..C0.."\tpart2="..CANS.."%s"..C0.."\t"..CDUR.."%f"..C0.."\t%s\t%s\t", os.date("%Y-%m-%d %H:%M:%S"), day, part1, part2, elapsed ,data_file:replace(script_path,"."), _VERSION));
 	end;
 end;
