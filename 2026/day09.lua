@@ -57,14 +57,14 @@ function main:solve(do_part2)
 		changed=0;
 		for y=1, #self.lines do
 			for x=1, #self.lines[y] do
-				local c = self.lines[y][x];
-				if c.v ~= "." then goto continue; end;
+				if self.lines[y][x].v ~= "." then goto continue; end;
 
 				if self.lines:is_corner(x,y) then
 					if y==1 and x==1 then self.lines[y][x].v="F"; end;
 					if y==#self.lines and x==#self.lines[1] then self.lines[y][x].v="J"; end;
 					if y==#self.lines and x==1 then self.lines[y][x].v="L"; end;
 					if y==1 and x==#self.lines[1] then self.lines[y][x].v="7"; end;
+					changed=changed+1;
 					goto continue;
 				end;
 
@@ -88,13 +88,13 @@ function main:solve(do_part2)
 					if neighbors.below and neighbors.below.v=="." then below=true; end;
 				end;
 
-				local c="";
-				if left and right then c="-";
-				elseif above and below then c="|";
-				elseif left and above then c="J";
-				elseif left and below then c="7";
-				elseif right and above then c="L";
-				elseif right and below then c="F";
+				local pipe_key;
+				if left and right then pipe_key="-";
+				elseif above and below then pipe_key="|";
+				elseif left and above then pipe_key="J";
+				elseif left and below then pipe_key="7";
+				elseif right and above then pipe_key="L";
+				elseif right and below then pipe_key="F";
 				elseif do_part2 and connected_count==1 and neighbors.unknown==2 then
 
 					local fdir;
@@ -116,14 +116,14 @@ function main:solve(do_part2)
 							if self:creates_closed_loop(pos, neighbor2, Vec(neighbor2.dx,neighbor2.dy)) then
 								i = i % #options1 + 1;
 								neighbor1 = options1[i];
-								c = self:get_pipe_key(fdir, Vec(neighbor1.dx,neighbor1.dy));
+								pipe_key = self:get_pipe_key(fdir, Vec(neighbor1.dx,neighbor1.dy));
 								break;
 							end;
 						end;
 					end;
 
 				end;
-				if c~="" then self.lines[y][x].v=c; changed=changed+1; end;
+				if pipe_key~=nil then self.lines[y][x].v=pipe_key; changed=changed+1; end;
 				::continue::;
 			end;
 		end;
