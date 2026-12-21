@@ -8,7 +8,7 @@ local main={};
 function main:init()
 	self:read_data();
 	part1 = self:part1();
-	part2 = "no";
+	part2 = self:part2();
 end;
 
 function main:read_data()
@@ -46,6 +46,77 @@ function main:part1()
 		end;
 	end;
 	return res;
+end;
+
+function main:part2()
+
+	local Queue={};
+	Queue.__index = Queue;
+	function Queue:push(min,max)
+		self[#self+1] = {min,max};
+	end;
+
+	local ranges={ {2026,2026} };
+	for i=#self.lines,1,-1 do
+		local left,op,right, left2,op2,right2 = table.unpack(self.lines[i]);
+
+		local ranges_new = setmetatable({}, Queue);
+		for j=1,#ranges do
+			local tmin,tmax = ranges[j][1],ranges[j][2];
+
+			if op2==">" then
+				if tmax<=right2 then ranges_new:push(tmin,tmax);
+				elseif tmax>right2 and tmin<=right2 then ranges_new:push(tmin,right2);
+				end;
+			elseif op2=="<" then
+				if tmin>=right2 then ranges_new:push(tmin,tmax);
+				elseif tmin<right2 and tmax>=right2 then ranges_new:push(right2,tmax);
+				end;
+			end;
+
+			--- acc is always on the right side if sub
+			if left=="acc" then
+				tmin,tmax = tmin-right, tmax-right;
+			else
+				tmin,tmax = left-tmax, left-tmin;
+			end;
+
+			if (op2==">") then
+				if tmin>right2 then ranges_new:push(tmin,tmax);
+				elseif tmin<=right2 and tmax>right2 then ranges_new:push(right2+1,tmax);
+				end;
+			elseif (op2=="<")then
+				if tmax<right2 then ranges_new:push(tmin,tmax);
+				elseif tmax>=right2 and tmin<right2 then ranges_new:push(tmin,right2-1);
+				end;
+			else
+				ranges_new:push(tmin,tmax);
+			end;
+
+		end;
+
+		table.sort(ranges_new, function(a,b)return a[1]<b[1];end);
+		local merged = {};
+		for i=1,#ranges_new do
+			local r = ranges_new[i];
+			local last = merged[#merged];
+			if last and r[1]-1 <= last[2] then
+				if r[2] > last[2] then
+					last[2] = r[2];
+				end;
+			else
+				merged[#merged+1] = r;
+			end;
+		end;
+		ranges = merged;
+	end;
+
+	local nums = 0;
+	for i=1,#ranges do
+		local v = ranges[i];
+		nums = nums + v[2]-v[1]+1;
+	end;
+	return nums;
 end;
 
 main:init();
